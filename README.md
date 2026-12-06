@@ -39,12 +39,17 @@ Nos projetos pessoais uso também **PySpark**, Delta Lake e **BigQuery**
 
 ## Projetos
 
-Três que valem a visita. A descrição de verdade está em cada repositório.
+Três que valem a visita. A descrição completa está em cada repositório.
+
+### [FinFlow](https://github.com/AlyssonCaputti/fintec-project)
+
+Lakehouse de fundos da CVM e do CDI em Delta Lake com PySpark. Ingestão
+incremental e idempotente, MERGE, CDC e SCD2. Gold em dbt com DuckDB.
 
 ### [frota-brasil-pipeline](https://github.com/AlyssonCaputti/frota-brasil-pipeline)
 
-Cruzei a frota circulante do SENATRAN com as specs da FIPE: 22M de linhas por
-mês, 730M no histórico desde 2019, tudo de fonte aberta. A arquitetura é essa:
+Cruzei a frota do SENATRAN com a ficha técnica da FIPE: 22,4 milhões de linhas
+por mês, tudo de fonte aberta, de 2020 para cá. A arquitetura é essa:
 
 ```mermaid
 flowchart LR
@@ -55,11 +60,16 @@ flowchart LR
   end
 
   subgraph ING["⬇ Ingestion"]
-    L["Python<br/>download + COPY em lote"]
+    direction TB
+    L["Python<br/>download retomável"]
+    PQ["PySpark<br/>TXT → Parquet"]
+    L --> PQ
   end
 
   subgraph STO["🗄 Storage"]
+    direction TB
     RAW[("PostgreSQL<br/>schema raw")]
+    BQ[("BigQuery<br/>alvo alternativo")]
   end
 
   subgraph PRC["⚙ Processing · dbt"]
@@ -75,8 +85,11 @@ flowchart LR
   end
 
   S1 --> L
-  S2 --> L
-  L --> RAW --> STG
+  S2 --> RAW
+  PQ --> RAW
+  PQ -.-> BQ
+  RAW --> STG
+  BQ -.-> STG
   MRT --> Q
 
   AF{{"Airflow · DAG mensal"}}
@@ -91,8 +104,8 @@ flowchart LR
   classDef orch  fill:#FFFFFF,stroke:#9E3318,stroke-width:1.5px,stroke-dasharray:5 3,color:#9E3318
 
   class S1,S2 src
-  class L ing
-  class RAW store
+  class L,PQ ing
+  class RAW,BQ store
   class STG,INT,MRT proc
   class Q out
   class AF orch
@@ -104,30 +117,23 @@ flowchart LR
   style CON fill:none,stroke:#D5D5D5,stroke-dasharray:3 3,color:#8A8A8A
 ```
 
-No repositório eu cobri `DAG mensal no Airflow` · `testes de granularidade e de
-cobertura` · `backfill mês a mês sem estourar disco` · `CI que sobe Postgres e
-roda o pipeline` · `limitações documentadas`.
+O mart classifica 93,0% da frota oficial. O Parquet ficou 18x menor que o TXT.
+No BigQuery a partição e o cluster cortam 97% dos bytes lidos por consulta.
 
 ### [sap-mysql-etl](https://github.com/AlyssonCaputti/sap-mysql-etl)
 
-ETL que roda todo dia sobre uma origem que muda de formato sem avisar. Cobri
-`contrato de schema` · `4 estratégias de carga idempotentes` · `reconciliação
-transacional` · `falha alta, nunca silenciosa` · `suíte que roda em ~1s, sem
-banco e sem rede`.
+O ETL do SAP para o MySQL, numa origem que muda de formato sem avisar. Cobri
+`contrato de schema` · `4 estratégias de carga idempotentes` · `falha alta,
+nunca silenciosa` · `159 testes sem banco e sem rede`.
 
-Tem uma história boa de bug lá dentro, que custou 33% da base e eu achei
-investigando lentidão, não erro.
+Tem uma história boa de bug lá dentro. Um CSV bem formado caía no
+reconstrutor de linhas e 33% dos itens sumiam em silêncio, só com um aviso.
 
-### [sql-agent](https://github.com/AlyssonCaputti/sql-agent)
-
-Pergunta em português vira SQL via tool use da API da Anthropic, executa em modo
-somente leitura e responde com base no resultado. Cobri `tool use` ·
-`execução read-only` · `resposta ancorada no dado`.
+Também vale olhar o [sql-agent](https://github.com/AlyssonCaputti/sql-agent):
+pergunta em português vira SQL, roda só em leitura e a resposta vem do dado.
 
 Os outros ficam em
-[todos os repositórios](https://github.com/AlyssonCaputti?tab=repositories),
-incluindo o [cs-data-roadmap](https://github.com/AlyssonCaputti/cs-data-roadmap),
-onde eu registro meu estudo.
+[todos os repositórios](https://github.com/AlyssonCaputti?tab=repositories).
 
 ---
 
