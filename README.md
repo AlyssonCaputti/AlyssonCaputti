@@ -125,7 +125,7 @@ um mês.
 
 O ETL do SAP para o MySQL, numa origem que muda de formato sem avisar. Cobri
 `contrato de schema` · `4 estratégias de carga idempotentes` · `falha alta,
-nunca silenciosa` · `159 testes sem banco e sem rede`.
+nunca silenciosa` · `257 testes sem banco e sem rede`.
 
 Tem uma história boa de bug lá dentro. Um CSV bem formado caía no
 reconstrutor de linhas e 33% dos itens sumiam em silêncio, só com um aviso.
