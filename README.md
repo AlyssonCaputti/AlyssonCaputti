@@ -26,13 +26,14 @@ Conto tudo com diagramas rodando no meu portfólio:
 
 | | |
 |---|---|
-| **Linguagens** | Python, SQL, PySpark |
+| **Linguagens** | Python, SQL |
 | **Orquestração e transformação** | Apache Airflow, dbt Core |
-| **Bancos e formatos** | BigQuery, PostgreSQL, MySQL, Parquet, PyArrow |
-| **Cloud e infra** | GCP, Docker, GitHub Actions, Linux |
+| **Bancos e formatos** | MySQL, PostgreSQL, DuckDB, Parquet, PyArrow |
+| **Cloud e infra** | Azure, Docker, GitHub Actions, Linux |
 | **Também uso** | FastAPI, Power BI |
 
-**Estudando agora:** PySpark, Terraform e arquiteturas distribuídas.
+Nos projetos pessoais uso também **PySpark**, Delta Lake e **BigQuery**
+(FinFlow e frota-brasil-pipeline).
 
 ---
 
