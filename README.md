@@ -1,12 +1,22 @@
 # Oi, eu sou o Alysson 👋
 
-Engenheiro de dados em Curitiba.
+Sou engenheiro de dados em Curitiba e construo pipelines de ponta a ponta que
+rodam em produção.
 
-Construo plataformas de dados do zero. Do **SAP Business One** até o painel
-que o time abre de manhã. Meu foco é system design e dado que chega na hora
-certa com o número certo.
+Hoje cuido de um hub que construí do zero. Ele junta 6 fontes do **SAP Business
+One** a APIs e planilhas em mais de 30 tabelas orquestradas no **Airflow**. Esse
+hub alimenta 14 painéis na **Azure** e o agente de IA de um parceiro.
 
-Algumas coisas que eu fiz:
+Gosto de dado em que dá para confiar. Contrato na entrada e teste antes da carga.
+Publicação atômica para ninguém ler tabela pela metade. Reprocessar não duplica.
+
+Meu foco é system design e dado que chega na hora certa com o número certo.
+
+<table>
+<tr>
+<td valign="top" width="50%">
+
+**Algumas coisas que eu fiz**
 
 - 6 fontes num **MySQL** orquestradas no **Airflow** com Docker
 - warehouse em Bronze, Silver e Gold com **dbt** e star schema Kimball
@@ -15,19 +25,24 @@ Algumas coisas que eu fiz:
 - **R$ 84 mil por ano** a menos ao internalizar a consultoria de dados
 - **dado pronto às 8h** com log de cada execução e alerta na falha
 
----
+</td>
+<td valign="top" width="50%">
 
-## Stack
+**Stack**
 
 | | |
 |---|---|
 | **Linguagens** | Python, SQL |
-| **Orquestração e transformação** | Apache Airflow, dbt Core |
+| **Orquestração** | Apache Airflow, dbt Core |
 | **Bancos e formatos** | MySQL, PostgreSQL, DuckDB, Parquet, PyArrow |
 | **Cloud e infra** | Azure, GCP (BigQuery), Docker, GitHub Actions, Linux |
-| **Projetos pessoais** | PySpark, Delta Lake, BigQuery no GCP |
-| **Fontes e integração** | SAP Business One, APIs REST, FastAPI |
+| **Integração** | SAP Business One, APIs REST, FastAPI |
+| **Projetos pessoais** | PySpark, Delta Lake, BigQuery |
 | **Também uso** | Power BI |
+
+</td>
+</tr>
+</table>
 
 ---
 
