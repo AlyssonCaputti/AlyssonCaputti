@@ -118,7 +118,8 @@ flowchart LR
 ```
 
 O mart classifica 93,0% da frota oficial. O Parquet ficou 18x menor que o TXT.
-No BigQuery a partição e o cluster cortam 97% dos bytes lidos por consulta.
+No BigQuery a partição e o cluster cortam 97% dos bytes lidos na consulta de
+um mês.
 
 ### [sap-mysql-etl](https://github.com/AlyssonCaputti/sap-mysql-etl)
 
