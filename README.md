@@ -1,28 +1,24 @@
 # Oi, eu sou o Alysson 👋
 
-Engenheiro de Dados, em Curitiba
+Engenheiro de dados em Curitiba, com foco em system design.
 
-Hoje eu cuido da engenharia de dados ponta a ponta na empresa onde trabalho:
-arquitetei o hub de dados do zero, levo o **SAP Business One** até as bases
-analíticas que o comercial e o marketing usam, e sou a referência técnica da
-squad, definindo a arquitetura, respondendo pelo merge e priorizando as demandas
-com o negócio.
+Onde trabalho, numa empresa sem time de dados, sou a referência como
+profissional de dados. Construí a plataforma do zero, do **SAP Business One**
+até o painel que o vendedor abre de manhã.
 
-O que me interessa de verdade é dado que chega na hora certa e com o número
-certo. É basicamente atrás disso que eu corro todo dia.
+O que me interessa é dado que chega na hora certa e com o número certo.
 
 Algumas coisas que saíram disso:
 
-- pipeline de faturamento **46% mais rápido** (140s para 76s)
-- leitura das fontes SAP **3,9x mais rápida** e **47x menos memória**, com
-  processamento incremental, Parquet particionado e PyArrow
-- warehouse modelado em dbt (`staging → intermediate → marts`, marts em star
-  schema, `dbt test` em todas as tabelas) e migrado para o **BigQuery**, hoje em
-  produção com particionamento mensal e clustering dimensionados pelo custo por
-  consulta
-- **R$ 84 mil/ano** a menos, ao internalizar a entrega de uma consultoria
-- **SLA de dado atualizado às 8h**, sustentado por pipelines idempotentes,
-  monitoramento e alerta na falha
+- **6 fontes** num MySQL na VPS, orquestradas no **Airflow**
+- warehouse em Bronze, Silver e Gold com **dbt** e star schema Kimball
+- hub de BI na **Azure** com **14 painéis**, login e RBAC
+- carga do faturamento de **140 s para 76 s**, com 47x menos memória
+- **R$ 84 mil por ano** a menos, ao internalizar a consultoria de dados
+- **dado pronto às 8h**, com log de cada execução e alerta quando falha
+
+Conto tudo com diagramas rodando no meu portfólio:
+**[alyssoncaputti.github.io](https://alyssoncaputti.github.io)**
 
 ---
 
