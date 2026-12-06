@@ -138,6 +138,7 @@ Os outros ficam em
 ---
 
 **Bora conversar?**
-[LinkedIn](https://www.linkedin.com/in/alyssoncaputti) ·
+[Portfólio](https://alyssoncaputti.github.io) ·
+[LinkedIn](https://www.linkedin.com/in/avcaputti) ·
 [alyssoncaputti@gmail.com](mailto:alyssoncaputti@gmail.com) ·
 [LeetCode](https://leetcode.com/AlyssonCaputti)
