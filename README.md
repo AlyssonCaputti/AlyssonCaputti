@@ -1,80 +1,27 @@
 # Oi, eu sou o Alysson 👋
 
-Sou engenheiro de dados em Curitiba e construo pipelines de ponta a ponta que
-rodam em produção.
+Sou engenheiro de dados em Curitiba e referência do squad de dados onde
+trabalho. Construo pipelines de ponta a ponta que rodam em produção.
 
-Hoje cuido de um hub que construí do zero. Ele junta 6 fontes do **SAP Business
-One** a APIs e planilhas em mais de 30 tabelas orquestradas no **Airflow**. Esse
-hub alimenta 14 painéis na **Azure** e o agente de IA de um parceiro.
+Criei do zero o hub de dados e outras plataformas da empresa. Migrei as cargas
+de Tarefas Agendadas do Windows para o **Airflow** com Docker e internalizei uma
+consultoria inteira. O hub junta 6 fontes do **SAP Business One** a APIs e
+planilhas em mais de 30 tabelas. Ele alimenta 14 painéis na **Azure** e o agente
+de IA de um parceiro.
 
-Gosto de dado em que dá para confiar. Contrato na entrada e teste antes da carga.
-Publicação atômica para ninguém ler tabela pela metade. Reprocessar não duplica.
+Gosto de dado em que dá para confiar. Ingestão incremental por **watermark** com
+janela para dado atrasado. **Data contracts** e dbt test antes de promover.
+Arquitetura **medallion** com Bronze, Silver e Gold em star schema Kimball.
+Cargas **idempotentes** com upsert e **publicação atômica** para ninguém ler
+tabela pela metade. **Observabilidade** com log de cada execução e SLA de dado
+pronto às 8h.
 
-Assim roda o hub que eu construí:
-
-```mermaid
-flowchart LR
-  subgraph SRC["fontes"]
-    direction TB
-    S1[("SAP Business One")]
-    S2(["APIs · GA4 e CRM"])
-    S3(["planilhas e CSVs"])
-  end
-
-  subgraph ING["ingestão em Python"]
-    direction TB
-    I1["1 · extrai por watermark"]
-    I2["2 · confere o contrato"]
-    I3["3 · upsert e reconcilia"]
-    I1 --> I2 --> I3
-  end
-
-  subgraph DW["warehouse · MySQL + dbt"]
-    direction LR
-    B[("bronze")] -->|dbt test| SV[("silver")] -->|dbt test| G[("gold · Kimball")]
-  end
-
-  subgraph OUT["consumo"]
-    direction TB
-    P["14 painéis · Azure"]
-    A["API · FastAPI"]
-    IA["agente de IA · parceiro"]
-  end
-
-  S1 --> I1
-  S2 --> I1
-  S3 --> I1
-  I3 --> B
-  G --> P
-  G --> A
-  G --> IA
-
-  AF{{"Airflow + Docker · 5 min · 30 min · diária"}}
-  AF -.-> ING
-  AF -.-> DW
-
-  classDef src fill:#161b22,stroke:#58a6ff,color:#c9d1d9
-  classDef ing fill:#161b22,stroke:#d29922,color:#c9d1d9
-  classDef brz fill:#3d2a1a,stroke:#f0883e,color:#ffdfb6
-  classDef slv fill:#21262d,stroke:#8b949e,color:#e6edf3
-  classDef gld fill:#3b2f00,stroke:#e3b341,color:#fff2b3
-  classDef out fill:#0f2a1a,stroke:#3fb950,color:#aff5b4
-  classDef orq fill:#0d1117,stroke:#a371f7,color:#d2a8ff,stroke-dasharray:4 3
-  class S1,S2,S3 src
-  class I1,I2,I3 ing
-  class B brz
-  class SV slv
-  class G gld
-  class P,A,IA out
-  class AF orq
-  style SRC fill:#0d1117,stroke:#30363d,color:#8b949e
-  style ING fill:#0d1117,stroke:#30363d,color:#8b949e
-  style DW fill:#0d1117,stroke:#30363d,color:#8b949e
-  style OUT fill:#0d1117,stroke:#30363d,color:#8b949e
-```
+<p align="center">
+  <img src="assets/hub-de-dados.svg" width="100%" alt="Hub de dados: fontes passam pela ingestão com watermark, contrato e upsert, seguem para Bronze, Silver e Gold com dbt e chegam à API na Azure, aos painéis e ao agente de IA. O Airflow orquestra tudo.">
+</p>
 
 ```diff
-+ 6 fontes num MySQL orquestradas no Airflow com Docker
++ 6 fontes num MySQL e pipelines orquestrados no Airflow com Docker
 + warehouse em Bronze, Silver e Gold com dbt e star schema Kimball
 + 14 painéis com login e RBAC na Azure
 + carga do faturamento de 140 s para 76 s com 47x menos memória
@@ -110,7 +57,7 @@ flowchart LR
 
 ### Projetos
 
-- **[FinFlow](https://github.com/AlyssonCaputti/fintec-project)** · lakehouse de fundos da CVM em Delta Lake com PySpark. Em construção. Já tem 6,59 milhões de linhas reais na Bronze com MERGE e CDC
+- **[FinFlow](https://github.com/AlyssonCaputti/fintec-project)** · lakehouse de fundos da CVM em Delta Lake com PySpark. Em construção. Já tem 6,59 milhões de linhas reais na Bronze e MERGE com CDC na Silver
 - **[frota-brasil-pipeline](https://github.com/AlyssonCaputti/frota-brasil-pipeline)** · frota do SENATRAN cruzada com a FIPE. 22,4 milhões de linhas por mês com PySpark, dbt, Airflow e BigQuery
 - **[sap-mysql-etl](https://github.com/AlyssonCaputti/sap-mysql-etl)** · ETL para uma origem SAP que muda de formato sem avisar. Contrato de schema e 4 estratégias de carga idempotentes com 257 testes
 - **[FIELDWISE](https://github.com/AlyssonCaputti/fieldwise)** · NASA Space Apps Challenge 2026. 30 anos de clima e solo para decidir a rotação de culturas

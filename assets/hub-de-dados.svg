@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="t d">
+  <title id="t">Hub de dados</title>
+  <desc id="d">Fontes de dados passam pela ingestão em Python com watermark, contrato de schema e upsert com reconciliação. Seguem para as camadas Bronze, Silver e Gold com dbt run e dbt test entre elas. O Airflow orquestra tudo. A Gold alimenta uma API em FastAPI na Azure, os painéis e o agente de IA de um parceiro.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker>
+    <marker id="setaL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9541e"/></marker>
+    <marker id="setaC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker>
+  </defs>
+  <style>
+    .card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.2; }
+    .grp { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; }
+    .grpA { fill: #ecf6ef; stroke: #8fd0a3; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .grpV { fill: #f6f8fa; stroke: #c4cbd3; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .box { fill: #ffffff; stroke: #c4cbd3; stroke-width: 1; }
+    .brz { fill: #fbe3d0; stroke: #e7a77a; stroke-width: 1; }
+    .slv { fill: #e3e8ef; stroke: #b4bfcc; stroke-width: 1; }
+    .gld { fill: #fbeba5; stroke: #e2c34f; stroke-width: 1; }
+    .pill { fill: #e7f6ec; stroke: #2da44e; stroke-width: 1; }
+    .pillD { fill: #1f6f3f; }
+    .h { font: 600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; }
+    .s { font: 10.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; }
+    .m { font: 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #57606a; letter-spacing: .06em; }
+    .mw { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }
+    .mg { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1a7f37; }
+    .lab { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d9541e; }
+    .ln { fill: none; stroke: #24292f; stroke-width: 1.6; }
+    .lnL { fill: none; stroke: #d9541e; stroke-width: 1.8; }
+    .lnLd { fill: none; stroke: #d9541e; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .lnC { fill: none; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 3 4; }
+    .dot { fill: #d9541e; }
+    .dotD { fill: #24292f; }
+    .dotG { fill: #2da44e; }
+    .flow { stroke-dashoffset: 0; animation: corre 1.2s linear infinite; }
+    @keyframes corre { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; } .dots { display: none; } }
+  </style>
+
+  <rect class="card" x="1" y="1" width="1098" height="498" rx="14"/>
+
+  <!-- VPS · Linux -->
+  <rect class="grpV" x="218" y="18" width="438" height="462" rx="10"/>
+  <text class="m" x="232" y="36">VPS · LINUX</text>
+
+  <!-- Airflow -->
+  <rect class="box" x="230" y="46" width="414" height="40" rx="6"/>
+  <text class="h" x="437" y="63" text-anchor="middle">Apache Airflow com Docker</text>
+  <text class="s" x="437" y="78" text-anchor="middle">5 min · 30 min · diária · retry e alerta por e-mail</text>
+
+  <!-- Fontes -->
+  <rect class="grp" x="16" y="104" width="180" height="356" rx="10"/>
+  <text class="h" x="106" y="126" text-anchor="middle">Fontes de dados</text>
+  <rect class="box" x="30" y="138" width="152" height="50" rx="6"/><text class="h" x="106" y="159" text-anchor="middle">SAP Business One</text><text class="s" x="106" y="175" text-anchor="middle">ERP</text>
+  <rect class="box" x="30" y="200" width="152" height="50" rx="6"/><text class="h" x="106" y="221" text-anchor="middle">CRM</text><text class="s" x="106" y="237" text-anchor="middle">relacionamento</text>
+  <rect class="box" x="30" y="262" width="152" height="50" rx="6"/><text class="h" x="106" y="283" text-anchor="middle">Wake</text><text class="s" x="106" y="299" text-anchor="middle">e-commerce</text>
+  <rect class="box" x="30" y="324" width="152" height="50" rx="6"/><text class="h" x="106" y="345" text-anchor="middle">GA4</text><text class="s" x="106" y="361" text-anchor="middle">tráfego do site</text>
+  <rect class="box" x="30" y="386" width="152" height="50" rx="6"/><text class="h" x="106" y="407" text-anchor="middle">Planilhas e CSVs</text><text class="s" x="106" y="423" text-anchor="middle">parceiros</text>
+
+  <!-- Ingestão -->
+  <rect class="grp" x="230" y="104" width="182" height="356" rx="10"/>
+  <text class="h" x="321" y="126" text-anchor="middle">Ingestão</text>
+  <text class="s" x="321" y="140" text-anchor="middle">Python · incremental + full</text>
+  <rect class="box" x="242" y="152" width="158" height="66" rx="6"/><text class="h" x="321" y="172" text-anchor="middle">1 Extrai</text><text class="s" x="321" y="188" text-anchor="middle">watermark + janela</text><text class="s" x="321" y="202" text-anchor="middle">de sobreposição</text>
+  <rect class="box" x="242" y="252" width="158" height="66" rx="6"/><text class="h" x="321" y="272" text-anchor="middle">2 Confere o contrato</text><text class="s" x="321" y="288" text-anchor="middle">schema e tipos</text><text class="s" x="321" y="302" text-anchor="middle">schema drift avisa</text>
+  <rect class="box" x="242" y="352" width="158" height="66" rx="6"/><text class="h" x="321" y="372" text-anchor="middle">3 Grava e reconcilia</text><text class="s" x="321" y="388" text-anchor="middle">upsert idempotente</text><text class="s" x="321" y="402" text-anchor="middle">confere contagem</text>
+
+  <!-- Medallion -->
+  <rect class="grp" x="452" y="104" width="192" height="356" rx="10"/>
+  <text class="h" x="548" y="126" text-anchor="middle">Camadas medallion</text>
+  <text class="s" x="548" y="140" text-anchor="middle">MySQL + dbt Core</text>
+  <rect class="brz" x="464" y="152" width="168" height="54" rx="6"/><text class="h" x="548" y="174" text-anchor="middle">Bronze</text><text class="s" x="548" y="191" text-anchor="middle">bruto, como veio da fonte</text>
+  <rect class="pill" x="494" y="218" width="108" height="20" rx="10"/><text class="mg" x="548" y="232" text-anchor="middle">dbt run + test</text>
+  <rect class="slv" x="464" y="250" width="168" height="54" rx="6"/><text class="h" x="548" y="272" text-anchor="middle">Silver</text><text class="s" x="548" y="289" text-anchor="middle">limpo · PII mascarada</text>
+  <rect class="pillD" x="494" y="316" width="108" height="20" rx="10"/><text class="mw" x="548" y="330" text-anchor="middle">dbt run + test</text>
+  <rect class="gld" x="464" y="348" width="168" height="54" rx="6"/><text class="h" x="548" y="370" text-anchor="middle">Gold</text><text class="s" x="548" y="387" text-anchor="middle">star schema Kimball</text>
+  <text class="s" x="548" y="424" text-anchor="middle">publicação atômica por RENAME</text>
+  <text class="s" x="548" y="438" text-anchor="middle">ninguém lê tabela pela metade</text>
+
+  <!-- Azure -->
+  <rect class="grpA" x="672" y="18" width="412" height="462" rx="10"/>
+  <text class="m" x="688" y="36">AZURE · HUB</text>
+  <rect class="grp" x="686" y="104" width="180" height="356" rx="10" style="fill:#ffffff"/>
+  <text class="h" x="776" y="126" text-anchor="middle">Serviço de dados</text>
+  <text class="s" x="776" y="140" text-anchor="middle">FastAPI · API REST</text>
+  <rect class="box" x="700" y="152" width="152" height="48" rx="6"/><text class="h" x="776" y="172" text-anchor="middle">Router</text><text class="s" x="776" y="188" text-anchor="middle">valida sessão e perfil</text>
+  <rect class="box" x="700" y="222" width="152" height="48" rx="6"/><text class="h" x="776" y="242" text-anchor="middle">Service</text><text class="s" x="776" y="258" text-anchor="middle">filtra pela carteira</text>
+  <rect class="box" x="700" y="292" width="152" height="48" rx="6"/><text class="h" x="776" y="312" text-anchor="middle">Domínio</text><text class="s" x="776" y="328" text-anchor="middle">regras puras e testáveis</text>
+  <rect class="box" x="700" y="362" width="152" height="48" rx="6"/><text class="h" x="776" y="382" text-anchor="middle">Leitura</text><text class="s" x="776" y="398" text-anchor="middle">consulta Silver e Gold</text>
+
+  <rect class="grp" x="890" y="104" width="180" height="356" rx="10" style="fill:#ffffff"/>
+  <text class="h" x="980" y="126" text-anchor="middle">Consumo</text>
+  <text class="s" x="980" y="140" text-anchor="middle">login · RBAC · auditoria</text>
+  <rect class="box" x="904" y="152" width="152" height="54" rx="6"/><text class="h" x="980" y="174" text-anchor="middle">Radar de carteira</text><text class="s" x="980" y="191" text-anchor="middle">fila do dia por vendedor</text>
+  <rect class="box" x="904" y="252" width="152" height="54" rx="6"/><text class="h" x="980" y="274" text-anchor="middle">Agente de IA</text><text class="s" x="980" y="291" text-anchor="middle">parceiro · 11 tabelas</text>
+  <rect class="box" x="904" y="352" width="152" height="54" rx="6"/><text class="h" x="980" y="374" text-anchor="middle">14 painéis</text><text class="s" x="980" y="391" text-anchor="middle">dado pronto às 8h</text>
+
+  <!-- ligações -->
+  <path class="ln" d="M182 163H206M182 225H206M182 287H206M182 349H206M182 411H206M206 163V411"/>
+  <path id="pF" class="ln" d="M206 185H242" marker-end="url(#seta)"/>
+  <path id="pI1" class="ln" d="M321 218V252" marker-end="url(#seta)"/>
+  <path id="pI2" class="ln" d="M321 318V352" marker-end="url(#seta)"/>
+  <path id="pIB" class="lnL" d="M400 385H432V179H464" marker-end="url(#setaL)"/>
+  <text class="lab" x="414" y="282" text-anchor="middle" transform="rotate(-90 414 282)">só na Bronze</text>
+  <path id="pB1" class="ln" d="M548 206V218"/>
+  <path class="ln" d="M548 238V250" marker-end="url(#seta)"/>
+  <path class="ln" d="M548 304V316"/>
+  <path class="ln" d="M548 336V348" marker-end="url(#seta)"/>
+  <path id="pGL" class="lnLd flow" d="M632 386H700" marker-end="url(#setaL)"/>
+  <path class="ln" d="M776 362V340" marker-end="url(#seta)"/>
+  <path class="ln" d="M776 292V270" marker-end="url(#seta)"/>
+  <path class="ln" d="M776 222V200" marker-end="url(#seta)"/>
+  <path id="pRR" class="lnL" d="M852 168H904" marker-end="url(#setaL)"/>
+  <text class="lab" x="878" y="161" text-anchor="middle">JSON</text>
+  <path id="pGA" class="lnLd flow" d="M632 360H660V470H880V279H904" marker-end="url(#setaL)"/>
+  <path id="pGP" class="lnLd flow" d="M660 470H890V379H904" marker-end="url(#setaL)"/>
+  <path class="lnC" d="M321 86V104" marker-end="url(#setaC)"/>
+  <text class="s" x="327" y="99">dispara</text>
+  <path class="lnC" d="M548 86V104" marker-end="url(#setaC)"/>
+  <text class="s" x="554" y="99">roda dbt</text>
+
+  <!-- dado andando -->
+  <g class="dots">
+    <circle class="dot" r="4.5"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#pF"/></animateMotion></circle>
+    <circle class="dot" r="4.5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pIB"/></animateMotion></circle>
+    <circle class="dot" r="4.5"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#pIB"/></animateMotion></circle>
+    <circle class="dotD" r="4"><animateMotion dur="1.4s" repeatCount="indefinite" path="M321 218V252"/></circle>
+    <circle class="dotD" r="4"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite" path="M321 318V352"/></circle>
+    <circle class="dotD" r="4"><animateMotion dur="1.6s" repeatCount="indefinite" path="M206 163V185H242"/></circle>
+    <circle class="dotD" r="4"><animateMotion dur="2.4s" begin=".4s" repeatCount="indefinite" path="M206 411V185H242"/></circle>
+    <circle class="dotG" r="4"><animateMotion dur="1.8s" repeatCount="indefinite" path="M548 206V250"/></circle>
+    <circle class="dotG" r="4"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite" path="M548 304V348"/></circle>
+    <circle class="dot" r="4.5"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#pGL"/></animateMotion></circle>
+    <circle class="dotD" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M776 362V176"/></circle>
+    <circle class="dot" r="4.5"><animateMotion dur="1.3s" repeatCount="indefinite"><mpath href="#pRR"/></animateMotion></circle>
+    <circle class="dot" r="4.5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#pGA"/></animateMotion></circle>
+    <circle class="dot" r="4.5"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#pGP"/></animateMotion></circle>
+  </g>
+</svg>
