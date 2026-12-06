@@ -4,30 +4,30 @@ Sou engenheiro de dados em Curitiba e referência do squad de dados onde
 trabalho. Construo pipelines de ponta a ponta que rodam em produção.
 
 Criei do zero o hub de dados e outras plataformas da empresa. Migrei as cargas
-de Tarefas Agendadas do Windows para o **Airflow** com Docker e internalizei uma
-consultoria inteira. O hub junta 6 fontes do **SAP Business One** a APIs e
+de Tarefas Agendadas do Windows para o **Airflow** com Docker e internalizei a
+consultoria de dados. O hub junta 6 fontes do **SAP Business One** a APIs e
 planilhas em mais de 30 tabelas. Ele alimenta 14 painéis na **Azure** e o agente
 de IA de um parceiro.
 
-Gosto de dado em que dá para confiar. Ingestão incremental por **watermark** com
-janela para dado atrasado. **Data contracts** e dbt test antes de promover.
-Arquitetura **medallion** com Bronze, Silver e Gold em star schema Kimball.
-Cargas **idempotentes** com upsert e **publicação atômica** para ninguém ler
-tabela pela metade. **Observabilidade** com log de cada execução e SLA de dado
+No dia a dia eu trabalho com ingestão incremental por **watermark** e janela
+para dado atrasado. Uso **data contracts** e dbt test antes de promover cada
+camada. Organizo tudo em arquitetura **medallion** com Bronze, Silver e Gold em
+star schema Kimball. As cargas são **idempotentes** e a publicação é
+**atômica**. E acompanho cada execução com **observabilidade** e SLA de dado
 pronto às 8h.
 
 <p align="center">
   <img src="assets/hub-de-dados.svg" width="100%" alt="Hub de dados: fontes passam pela ingestão com watermark, contrato e upsert, seguem para Bronze, Silver e Gold com dbt e chegam à API na Azure, aos painéis e ao agente de IA. O Airflow orquestra tudo.">
 </p>
 
-```diff
-+ 6 fontes num MySQL e pipelines orquestrados no Airflow com Docker
-+ warehouse em Bronze, Silver e Gold com dbt e star schema Kimball
-+ 14 painéis com login e RBAC na Azure
-+ carga do faturamento de 140 s para 76 s com 47x menos memória
-+ R$ 84 mil por ano a menos ao internalizar a consultoria de dados
-+ dado pronto às 8h com log de cada execução e alerta na falha
-```
+Alguns resultados:
+
+- **6 fontes** num MySQL com pipelines orquestrados no Airflow com Docker
+- warehouse em **Bronze, Silver e Gold** com dbt e star schema Kimball
+- **14 painéis** com login e RBAC na Azure
+- carga do faturamento de **140 s para 76 s** com 47x menos memória
+- **R$ 84 mil por ano** a menos ao internalizar a consultoria de dados
+- **dado pronto às 8h** com log de cada execução e alerta na falha
 
 <p>
 <img src="https://img.shields.io/badge/Python-161b22?style=flat-square&logo=python&logoColor=3776AB" alt="Python">
