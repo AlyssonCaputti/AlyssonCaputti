@@ -24,8 +24,8 @@ Algumas coisas que eu fiz:
 | **Linguagens** | Python, SQL |
 | **Orquestração e transformação** | Apache Airflow, dbt Core |
 | **Bancos e formatos** | MySQL, PostgreSQL, DuckDB, Parquet, PyArrow |
-| **Cloud e infra** | Azure, Docker, GitHub Actions, Linux |
-| **Projetos pessoais** | PySpark, Delta Lake, BigQuery |
+| **Cloud e infra** | Azure, GCP (BigQuery), Docker, GitHub Actions, Linux |
+| **Projetos pessoais** | PySpark, Delta Lake, BigQuery no GCP |
 | **Também uso** | FastAPI, Power BI |
 
 ---
