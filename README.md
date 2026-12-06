@@ -1,33 +1,38 @@
 # Oi, eu sou o Alysson 👋
 
+Criei do zero o hub de dados de uma empresa. Hoje 14 painéis e um agente de IA
+começam o dia lendo o que ele entrega às 8h.
+
+<p align="center">
+  <img src="assets/painel.svg" width="100%" alt="Painel do pipeline em produção: R$ 84 mil por ano economizados, faturamento de 140 s para 76 s, dado pronto às 8h, 14 painéis na Azure, 6 fontes em mais de 30 tabelas e 257 testes na ingestão.">
+</p>
+
 Sou engenheiro de dados em Curitiba e referência do squad de dados onde
-trabalho. Construo pipelines de ponta a ponta que rodam em produção.
+trabalho. Além do hub criei outras plataformas da empresa. Migrei as cargas de
+Tarefas Agendadas do Windows para o **Airflow** com Docker e internalizei a
+consultoria de dados.
 
-Criei do zero o hub de dados e outras plataformas da empresa. Migrei as cargas
-de Tarefas Agendadas do Windows para o **Airflow** com Docker e internalizei a
-consultoria de dados. O hub junta 6 fontes do **SAP Business One** a APIs e
-planilhas em mais de 30 tabelas. Ele alimenta 14 painéis na **Azure** e o agente
-de IA de um parceiro.
-
-No dia a dia eu trabalho com ingestão incremental por **watermark** e janela
-para dado atrasado. Uso **data contracts** e dbt test antes de promover cada
-camada. Organizo tudo em arquitetura **medallion** com Bronze, Silver e Gold em
-star schema Kimball. As cargas são **idempotentes** e a publicação é
-**atômica**. E acompanho cada execução com **observabilidade** e SLA de dado
-pronto às 8h.
+### Como o dado anda no hub
 
 <p align="center">
   <img src="assets/hub-de-dados.svg" width="100%" alt="Hub de dados: fontes passam pela ingestão com watermark, contrato e upsert, seguem para Bronze, Silver e Gold com dbt e chegam à API na Azure, aos painéis e ao agente de IA. O Airflow orquestra tudo.">
 </p>
 
-Alguns resultados:
+<details>
+<summary><b>O que acontece em cada etapa</b></summary>
 
-- **6 fontes** num MySQL com pipelines orquestrados no Airflow com Docker
-- warehouse em **Bronze, Silver e Gold** com dbt e star schema Kimball
-- **14 painéis** com login e RBAC na Azure
-- carga do faturamento de **140 s para 76 s** com 47x menos memória
-- **R$ 84 mil por ano** a menos ao internalizar a consultoria de dados
-- **dado pronto às 8h** com log de cada execução e alerta na falha
+- **watermark** com janela de sobreposição traz só o que mudou e pega o dado atrasado
+- **data contracts** conferem colunas e tipos e avisam quando o SAP muda o layout
+- **medallion** com Bronze, Silver e Gold e `dbt test` entre as camadas
+- **star schema Kimball** na Gold com o grão declarado antes de somar
+- **idempotência** com upsert para reprocessar sem duplicar
+- **publicação atômica** por RENAME para ninguém ler tabela pela metade
+- **observabilidade** com log de cada execução, alerta na falha e SLA às 8h
+- **LGPD** com PII mascarada na Silver e RBAC nos painéis
+
+</details>
+
+### Stack
 
 <p>
 <img src="https://img.shields.io/badge/Python-161b22?style=flat-square&logo=python&logoColor=3776AB" alt="Python">

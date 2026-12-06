@@ -2,34 +2,34 @@
   <title id="t">Hub de dados</title>
   <desc id="d">Fontes de dados passam pela ingestão em Python com watermark, contrato de schema e upsert com reconciliação. Seguem para as camadas Bronze, Silver e Gold com dbt run e dbt test entre elas. O Airflow orquestra tudo. A Gold alimenta uma API em FastAPI na Azure, os painéis e o agente de IA de um parceiro.</desc>
   <defs>
-    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker>
-    <marker id="setaL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9541e"/></marker>
-    <marker id="setaC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker>
+    <marker id="setaL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0883e"/></marker>
+    <marker id="setaC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6e7681"/></marker>
   </defs>
   <style>
-    .card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.2; }
-    .grp { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; }
-    .grpA { fill: #ecf6ef; stroke: #8fd0a3; stroke-width: 1.2; stroke-dasharray: 5 4; }
-    .grpV { fill: #f6f8fa; stroke: #c4cbd3; stroke-width: 1.2; stroke-dasharray: 5 4; }
-    .box { fill: #ffffff; stroke: #c4cbd3; stroke-width: 1; }
-    .brz { fill: #fbe3d0; stroke: #e7a77a; stroke-width: 1; }
-    .slv { fill: #e3e8ef; stroke: #b4bfcc; stroke-width: 1; }
-    .gld { fill: #fbeba5; stroke: #e2c34f; stroke-width: 1; }
-    .pill { fill: #e7f6ec; stroke: #2da44e; stroke-width: 1; }
-    .pillD { fill: #1f6f3f; }
-    .h { font: 600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; }
-    .s { font: 10.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; }
-    .m { font: 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #57606a; letter-spacing: .06em; }
+    .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.2; }
+    .grp { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+    .grpA { fill: #0b2316; stroke: #2ea043; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .grpV { fill: #11161d; stroke: #3d444d; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .box { fill: #0d1117; stroke: #3d444d; stroke-width: 1; }
+    .brz { fill: #3a2210; stroke: #f0883e; stroke-width: 1; }
+    .slv { fill: #262c36; stroke: #8b949e; stroke-width: 1; }
+    .gld { fill: #3a2e05; stroke: #e3b341; stroke-width: 1; }
+    .pill { fill: #0f2a1a; stroke: #2ea043; stroke-width: 1; }
+    .pillD { fill: #238636; }
+    .h { font: 600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6edf3; }
+    .s { font: 10.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+    .m { font: 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7d8590; letter-spacing: .06em; }
     .mw { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }
-    .mg { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1a7f37; }
-    .lab { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d9541e; }
-    .ln { fill: none; stroke: #24292f; stroke-width: 1.6; }
-    .lnL { fill: none; stroke: #d9541e; stroke-width: 1.8; }
-    .lnLd { fill: none; stroke: #d9541e; stroke-width: 1.6; stroke-dasharray: 6 4; }
-    .lnC { fill: none; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 3 4; }
-    .dot { fill: #d9541e; }
-    .dotD { fill: #24292f; }
-    .dotG { fill: #2da44e; }
+    .mg { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #3fb950; }
+    .lab { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f0883e; }
+    .ln { fill: none; stroke: #8b949e; stroke-width: 1.6; }
+    .lnL { fill: none; stroke: #f0883e; stroke-width: 1.8; }
+    .lnLd { fill: none; stroke: #f0883e; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .lnC { fill: none; stroke: #6e7681; stroke-width: 1.2; stroke-dasharray: 3 4; }
+    .dot { fill: #ffa657; filter: drop-shadow(0 0 3px #f0883e); }
+    .dotD { fill: #79c0ff; filter: drop-shadow(0 0 3px #388bfd); }
+    .dotG { fill: #56d364; filter: drop-shadow(0 0 3px #2ea043); }
     .flow { stroke-dashoffset: 0; animation: corre 1.2s linear infinite; }
     @keyframes corre { to { stroke-dashoffset: -20; } }
     @media (prefers-reduced-motion: reduce) { .flow { animation: none; } .dots { display: none; } }
@@ -78,7 +78,7 @@
   <!-- Azure -->
   <rect class="grpA" x="672" y="18" width="412" height="462" rx="10"/>
   <text class="m" x="688" y="36">AZURE · HUB</text>
-  <rect class="grp" x="686" y="104" width="180" height="356" rx="10" style="fill:#ffffff"/>
+  <rect class="grp" x="686" y="104" width="180" height="356" rx="10" style="fill:#0d1117"/>
   <text class="h" x="776" y="126" text-anchor="middle">Serviço de dados</text>
   <text class="s" x="776" y="140" text-anchor="middle">FastAPI · API REST</text>
   <rect class="box" x="700" y="152" width="152" height="48" rx="6"/><text class="h" x="776" y="172" text-anchor="middle">Router</text><text class="s" x="776" y="188" text-anchor="middle">valida sessão e perfil</text>
@@ -86,7 +86,7 @@
   <rect class="box" x="700" y="292" width="152" height="48" rx="6"/><text class="h" x="776" y="312" text-anchor="middle">Domínio</text><text class="s" x="776" y="328" text-anchor="middle">regras puras e testáveis</text>
   <rect class="box" x="700" y="362" width="152" height="48" rx="6"/><text class="h" x="776" y="382" text-anchor="middle">Leitura</text><text class="s" x="776" y="398" text-anchor="middle">consulta Silver e Gold</text>
 
-  <rect class="grp" x="890" y="104" width="180" height="356" rx="10" style="fill:#ffffff"/>
+  <rect class="grp" x="890" y="104" width="180" height="356" rx="10" style="fill:#0d1117"/>
   <text class="h" x="980" y="126" text-anchor="middle">Consumo</text>
   <text class="s" x="980" y="140" text-anchor="middle">login · RBAC · auditoria</text>
   <rect class="box" x="904" y="152" width="152" height="54" rx="6"/><text class="h" x="980" y="174" text-anchor="middle">Radar de carteira</text><text class="s" x="980" y="191" text-anchor="middle">fila do dia por vendedor</text>
