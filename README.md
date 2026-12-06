@@ -26,7 +26,8 @@ Algumas coisas que eu fiz:
 | **Bancos e formatos** | MySQL, PostgreSQL, DuckDB, Parquet, PyArrow |
 | **Cloud e infra** | Azure, GCP (BigQuery), Docker, GitHub Actions, Linux |
 | **Projetos pessoais** | PySpark, Delta Lake, BigQuery no GCP |
-| **Também uso** | FastAPI, Power BI |
+| **Fontes e integração** | SAP Business One, APIs REST, FastAPI |
+| **Também uso** | Power BI |
 
 ---
 
