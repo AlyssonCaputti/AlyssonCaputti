@@ -10,7 +10,7 @@ O que me interessa é dado que chega na hora certa e com o número certo.
 
 Algumas coisas que saíram disso:
 
-- **6 fontes** num MySQL na VPS, orquestradas no **Airflow**
+- **6 fontes** num MySQL na VPS, orquestradas no **Airflow** com Docker
 - warehouse em Bronze, Silver e Gold com **dbt** e star schema Kimball
 - hub de BI na **Azure** com **14 painéis**, login e RBAC
 - carga do faturamento de **140 s para 76 s**, com 47x menos memória
